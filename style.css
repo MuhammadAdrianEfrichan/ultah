@@ -1,0 +1,184 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', Tahoma, sans-serif;
+  background: linear-gradient(135deg, #ffd1dc, #ffb6c1 50%, #e6a8ff);
+  min-height: 100vh;
+  color: #4a1d3d;
+  overflow-x: hidden;
+}
+
+#confetti {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+}
+
+/* ---------- Tahap / layar ---------- */
+.stage {
+  display: none;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  text-align: center;
+}
+.stage.active {
+  display: flex;
+  animation: fadeIn 0.8s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+h1 { font-size: clamp(1.6rem, 6vw, 2.6rem); margin-bottom: 8px; min-height: 1.3em; }
+h2 { font-size: clamp(1.4rem, 5vw, 2rem); margin-bottom: 16px; }
+.sub { margin-bottom: 12px; opacity: 0.85; }
+
+/* ---------- Balon ---------- */
+#balloon-area {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  height: 55vh;
+  margin: 10px 0;
+}
+.balloon {
+  position: absolute;
+  width: 70px;
+  height: 88px;
+  border-radius: 50% 50% 48% 48%;
+  cursor: pointer;
+  animation: float 3s ease-in-out infinite;
+  box-shadow: inset -8px -8px 0 rgba(0,0,0,0.08);
+  transition: transform 0.15s;
+}
+.balloon::after { /* tali balon */
+  content: '';
+  position: absolute;
+  bottom: -26px;
+  left: 50%;
+  width: 2px;
+  height: 26px;
+  background: rgba(0,0,0,0.3);
+}
+.balloon::before { /* kilau */
+  content: '';
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  width: 14px;
+  height: 22px;
+  background: rgba(255,255,255,0.45);
+  border-radius: 50%;
+  transform: rotate(25deg);
+}
+.balloon:hover { transform: scale(1.08); }
+.balloon.pop { animation: pop 0.25s forwards; pointer-events: none; }
+
+@keyframes float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -18px; }
+}
+@keyframes pop {
+  to { transform: scale(1.8); opacity: 0; }
+}
+
+.counter {
+  font-weight: 600;
+  background: rgba(255,255,255,0.6);
+  padding: 8px 18px;
+  border-radius: 999px;
+}
+
+/* ---------- Foto ---------- */
+.photo-frame {
+  width: min(80vw, 340px);
+  aspect-ratio: 3 / 4;
+  margin: 18px 0;
+  border: 8px solid #fff;
+  border-radius: 18px;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+  overflow: hidden;
+  background: #fff;
+}
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transform: scale(1.3);
+  filter: blur(25px) brightness(0.3);
+  transition: all 2.2s ease;
+}
+.photo-frame img.show {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0) brightness(1);
+}
+
+#message {
+  max-width: 420px;
+  line-height: 1.6;
+  min-height: 3em;
+  opacity: 0;
+  transition: opacity 1.2s;
+}
+#message.show { opacity: 1; }
+
+/* ---------- Tombol ---------- */
+.btn {
+  margin-top: 18px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  background: #e0218a;
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(224,33,138,0.45);
+  transition: transform 0.2s;
+  animation: pulse 1.8s infinite;
+}
+.btn:hover { transform: scale(1.05); }
+.hidden { display: none; }
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 6px 18px rgba(224,33,138,0.45); }
+  50%      { box-shadow: 0 6px 30px rgba(224,33,138,0.85); }
+}
+
+/* ---------- Video ---------- */
+.video-wrap {
+  position: relative;
+  width: min(92vw, 640px);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0,0,0,0.3);
+  background: #000;
+}
+.video-wrap video { display: block; width: 100%; }
+
+#playBtn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 84px;
+  height: 84px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(224,33,138,0.92);
+  color: #fff;
+  font-size: 2rem;
+  padding-left: 6px;
+  cursor: pointer;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+  transition: transform 0.2s;
+}
+#playBtn:hover { transform: translate(-50%, -50%) scale(1.1); }
+#playBtn.gone { display: none; }

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun! 🎂</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="confetti"></canvas>
+
+  <!-- TAHAP 1: Interaksi pecahkan balon -->
+  <section id="stage1" class="stage active">
+    <h1>Ada kejutan buat kamu 🎁</h1>
+    <p class="sub">Pecahkan semua balon untuk membuka kejutannya!</p>
+    <div id="balloon-area"></div>
+    <div class="counter">Balon tersisa: <span id="left">5</span></div>
+  </section>
+
+  <!-- TAHAP 2: Ucapan + Foto -->
+  <section id="stage2" class="stage">
+    <h1 id="greeting"></h1>
+    <div class="photo-frame">
+      <img id="photo" src="image.jpeg" alt="Foto spesial">
+    </div>
+    <p id="message"></p>
+    <button id="toVideo" class="btn hidden">Ada satu kejutan lagi 🎬</button>
+  </section>
+
+  <!-- TAHAP 3: Video -->
+  <section id="stage3" class="stage">
+    <h2>Video spesial untukmu 💌</h2>
+    <div class="video-wrap">
+      <video id="video" src="video.mp4" poster="foto.jpg" playsinline preload="metadata"></video>
+      <button id="playBtn" aria-label="Putar video">▶</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
